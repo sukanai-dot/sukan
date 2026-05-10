@@ -18,16 +18,16 @@ const AMENITY_KEYS: Amenity[] = [
 ];
 
 const inputCls =
-  "w-full bg-earth border border-gold/20 rounded-md px-3 py-2 text-parchment text-sm focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20";
+  "w-full bg-card border border-sand-dk rounded-md px-3 py-2.5 text-ink text-sm placeholder:text-ink-mid/60 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 transition-colors";
 
 const selectCls =
-  "w-full bg-earth border border-gold/20 rounded-md px-3 py-2 text-parchment text-sm focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 appearance-none";
+  "w-full bg-card border border-sand-dk rounded-md px-3 py-2.5 text-ink text-sm focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 appearance-none cursor-pointer transition-colors";
 
-// Group header: tiny, uppercase, generous tracking, gold/70
-const groupHeader = "text-[11px] font-semibold uppercase tracking-[0.18em] text-gold/70";
+// Group header: tiny, uppercase, generous tracking — readable bronze on light
+const groupHeader = "text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dk";
 
-// Thin gold/10 divider placed above each group (except first)
-const groupDivider = "border-t border-gold/10 pt-4 mt-4";
+// Hairline divider on light surface
+const groupDivider = "border-t border-sand-dk/70 pt-5 mt-5";
 
 interface FilterSidebarProps {
   className?: string;
@@ -147,10 +147,10 @@ export default function FilterSidebar({ className = "", onClose }: FilterSidebar
                 key={val}
                 type="button"
                 onClick={() => push({ purpose: val || undefined, page: undefined })}
-                className={`flex-1 rounded-md px-3 py-2 text-xs font-medium border transition ${
+                className={`flex-1 rounded-md px-3 py-2 text-xs font-semibold border transition-all duration-200 ${
                   active
-                    ? "bg-gold/20 border-gold text-parchment"
-                    : "bg-earth border-gold/20 text-mute-soft hover:border-gold/50"
+                    ? "bg-terracotta border-terracotta text-white shadow-soft"
+                    : "bg-card border-sand-dk text-ink-soft hover:border-gold/50 hover:bg-sand/40"
                 }`}
               >
                 {label}
@@ -203,7 +203,7 @@ export default function FilterSidebar({ className = "", onClose }: FilterSidebar
             return (
               <label
                 key={key}
-                className="flex cursor-pointer items-center gap-3 text-sm text-parchment"
+                className="flex cursor-pointer items-center gap-3 text-sm text-ink-soft hover:text-ink transition-colors group/amen"
               >
                 {/* Custom checkbox with micro-animation */}
                 <span
@@ -216,24 +216,19 @@ export default function FilterSidebar({ className = "", onClose }: FilterSidebar
                   }}
                   className={`relative flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-sm border transition-all duration-200 ${
                     checked
-                      ? "border-terracotta"
-                      : "border-gold/30 bg-earth"
+                      ? "border-terracotta bg-terracotta"
+                      : "border-sand-dk bg-card group-hover/amen:border-gold/60"
                   }`}
                 >
-                  {/* Terracotta fill expanding from start side */}
-                  <span
-                    className={`absolute inset-0 origin-left bg-terracotta/80 transition-transform duration-200 ${
-                      checked ? "scale-x-100" : "scale-x-0"
-                    }`}
-                    aria-hidden
-                  />
                   {checked && (
                     <svg
                       viewBox="0 0 12 12"
-                      className="relative h-3 w-3 text-parchment"
+                      className="relative h-3 w-3 text-white animate-fade-up"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth={2}
+                      strokeWidth={2.4}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                       aria-hidden
                     >
                       <polyline points="1.5,6 4.5,9 10.5,3" />
@@ -242,7 +237,7 @@ export default function FilterSidebar({ className = "", onClose }: FilterSidebar
                 </span>
                 <span
                   onClick={() => toggleAmenity(key)}
-                  className="select-none"
+                  className="select-none font-medium"
                 >
                   {t(`amenity.${key}`)}
                 </span>
@@ -253,11 +248,11 @@ export default function FilterSidebar({ className = "", onClose }: FilterSidebar
       </div>
 
       {/* ─── Clear all ──────────────────────────────────────────────────────── */}
-      <div className="mt-5 pt-5 border-t border-gold/10">
+      <div className="mt-6 pt-6 border-t border-sand-dk/70">
         <button
           type="button"
           onClick={() => router.push("/listings" as Parameters<typeof router.push>[0])}
-          className="w-full rounded-md border border-gold/20 px-4 py-2 text-sm text-mute-soft transition hover:border-gold/50 hover:text-parchment"
+          className="w-full rounded-md border border-sand-dk bg-card px-4 py-2.5 text-sm font-medium text-ink-soft transition-all duration-200 hover:border-terracotta/40 hover:text-terracotta hover:bg-terracotta-soft/40"
         >
           {t("browse.clearFilters")}
         </button>

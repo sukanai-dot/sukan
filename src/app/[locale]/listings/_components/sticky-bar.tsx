@@ -16,9 +16,9 @@ export default function StickyBar({ total }: StickyBarProps) {
   return (
     <>
       {/* Sticky bar — only on <lg */}
-      <div className="sticky top-16 z-30 border-b border-gold/10 bg-earth/90 px-4 py-2.5 backdrop-blur-md lg:hidden">
+      <div className="sticky top-16 z-30 border-b border-sand-dk glass-light px-4 py-2.5 lg:hidden">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-sm font-medium text-mute-soft">
+          <span className="text-sm font-semibold text-ink">
             {t("stickyResults", { count: total })}
           </span>
           <div className="flex items-center gap-2">
@@ -26,12 +26,12 @@ export default function StickyBar({ total }: StickyBarProps) {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-pill border border-gold/30 bg-earth-soft px-3 py-1.5 text-xs font-medium text-parchment transition hover:border-gold/60"
+              className="inline-flex items-center gap-1.5 rounded-pill border border-sand-dk bg-card px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-gold/50 hover:bg-sand/40"
             >
               <svg
                 viewBox="0 0 16 16"
                 fill="currentColor"
-                className="h-3.5 w-3.5 text-gold"
+                className="h-3.5 w-3.5 text-gold-dk"
                 aria-hidden
               >
                 <path
@@ -57,7 +57,7 @@ export default function StickyBar({ total }: StickyBarProps) {
 
       {/* Slide-up sheet */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-gold/20 bg-earth-deep p-6 shadow-2xl transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-sand-dk bg-cream p-6 shadow-elevated transition-transform duration-300 lg:hidden ${
           open ? "translate-y-0" : "translate-y-full"
         }`}
         aria-modal={open}
@@ -65,11 +65,11 @@ export default function StickyBar({ total }: StickyBarProps) {
         aria-label={t("allFilters")}
       >
         <div className="mb-5 flex items-center justify-between">
-          <span className="font-display text-lg text-parchment">{t("allFilters")}</span>
+          <span className="font-display text-lg text-ink">{t("allFilters")}</span>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/20 text-mute-soft hover:text-parchment transition"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-sand-dk bg-card text-ink-mid hover:text-ink hover:border-gold/50 transition-colors"
             aria-label="Close filters"
           >
             <svg

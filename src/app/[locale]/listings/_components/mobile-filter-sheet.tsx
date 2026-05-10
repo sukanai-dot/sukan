@@ -14,12 +14,12 @@ export default function MobileFilterSheet() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-pill border border-gold/30 bg-earth-soft px-4 py-2 text-sm text-parchment transition hover:border-gold/60 lg:hidden"
+        className="inline-flex items-center gap-2 rounded-pill border border-sand-dk bg-card px-4 py-2 text-sm font-semibold text-ink shadow-soft transition-colors hover:border-gold/50 hover:bg-sand/40 lg:hidden"
       >
         <svg
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-4 w-4 text-gold"
+          className="h-4 w-4 text-gold-dk"
           aria-hidden
         >
           <path
@@ -42,7 +42,7 @@ export default function MobileFilterSheet() {
 
       {/* Slide-up sheet */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-gold/20 bg-earth-deep p-6 shadow-2xl transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-sand-dk bg-cream p-6 shadow-elevated transition-transform duration-300 lg:hidden ${
           open ? "translate-y-0" : "translate-y-full"
         }`}
         aria-modal={open}
@@ -50,11 +50,11 @@ export default function MobileFilterSheet() {
         aria-label={t("allFilters")}
       >
         <div className="mb-5 flex items-center justify-between">
-          <span className="font-display text-lg text-parchment">{t("allFilters")}</span>
+          <span className="font-display text-lg text-ink">{t("allFilters")}</span>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/20 text-mute-soft hover:text-parchment transition"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-sand-dk bg-card text-ink-mid hover:text-ink hover:border-gold/50 transition-colors"
             aria-label="Close filters"
           >
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={2} className="h-3 w-3">

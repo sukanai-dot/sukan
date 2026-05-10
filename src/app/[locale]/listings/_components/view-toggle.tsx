@@ -28,7 +28,7 @@ export default function ViewToggle() {
 
   return (
     <div
-      className="flex items-center gap-0.5 rounded-lg border border-gold/15 bg-earth p-0.5"
+      className="flex items-center gap-0.5 rounded-lg border border-sand-dk bg-card p-0.5 shadow-soft"
       role="group"
       aria-label="View mode"
     >
@@ -40,8 +40,8 @@ export default function ViewToggle() {
         title={t("viewList")}
         className={`flex h-7 w-8 items-center justify-center rounded-md transition ${
           currentView === "list"
-            ? "bg-gold/20 text-gold"
-            : "text-mute-soft hover:text-parchment"
+            ? "bg-terracotta text-white"
+            : "text-ink-mid hover:text-ink hover:bg-sand/60"
         }`}
       >
         {/* Grid/list icon */}
@@ -69,8 +69,8 @@ export default function ViewToggle() {
         title={t("viewMap")}
         className={`flex h-7 w-8 items-center justify-center rounded-md transition ${
           currentView === "map"
-            ? "bg-gold/20 text-gold"
-            : "text-mute-soft hover:text-parchment"
+            ? "bg-terracotta text-white"
+            : "text-ink-mid hover:text-ink hover:bg-sand/60"
         }`}
       >
         {/* Map icon */}

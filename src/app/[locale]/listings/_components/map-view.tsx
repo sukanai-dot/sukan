@@ -17,7 +17,7 @@ const LeafletMap = dynamic(() => import("@/components/leaflet-map"), {
   ssr: false,
   loading: () => (
     <div
-      className="flex items-center justify-center rounded-[var(--radius-card)] bg-earth-soft"
+      className="flex items-center justify-center rounded-[var(--radius-card)] bg-sand"
       style={{ height: "70vh" }}
     >
       <SukanMark size={48} monochrome="gold" className="animate-pulse opacity-30" />
@@ -106,7 +106,7 @@ export default function MapView({ listings }: MapViewProps) {
                 data-id={listing.id}
                 onClick={() => scrollToCard(listing.id)}
                 style={{ scrollSnapAlign: "start", minWidth: "200px" }}
-                className="group block w-[200px] shrink-0 overflow-hidden rounded-xl border border-gold/15 bg-earth-soft transition hover:border-gold/40 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/30"
+                className="group block w-[200px] shrink-0 overflow-hidden rounded-xl border border-sand-dk bg-card shadow-soft transition-all hover:border-gold/50 hover:-translate-y-0.5 hover:shadow-elevated"
               >
                 {/* Mini image placeholder */}
                 <div className="card-watermark relative h-[100px] w-full">
@@ -124,9 +124,9 @@ export default function MapView({ listings }: MapViewProps) {
                   )}
                 </div>
                 <div className="p-3">
-                  <p className="truncate text-xs font-semibold text-parchment">{title}</p>
-                  <p className="truncate text-[11px] text-mute-soft">{city}</p>
-                  <p className="mt-1.5 font-display text-base text-gold-bright">{priceStr}</p>
+                  <p className="truncate text-xs font-semibold text-ink">{title}</p>
+                  <p className="truncate text-[11px] text-ink-mid">{city}</p>
+                  <p className="mt-1.5 font-display text-base font-semibold text-terracotta">{priceStr}</p>
                 </div>
               </Link>
             );

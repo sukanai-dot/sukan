@@ -77,19 +77,19 @@ export default function SavedSearches() {
       {/* Saved list — only visible if at least one saved */}
       {saved.length > 0 && (
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold/70">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dk">
             {t("savedSearches")}
           </p>
           <div className="space-y-1.5">
             {saved.map((s) => (
               <div
                 key={s.id}
-                className="flex items-center justify-between gap-2 rounded-lg border border-gold/10 bg-earth px-3 py-2"
+                className="flex items-center justify-between gap-2 rounded-lg border border-sand-dk bg-card px-3 py-2 hover:border-gold/40 transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => handleApply(s.params)}
-                  className="flex-1 truncate text-start text-xs text-parchment hover:text-gold transition"
+                  className="flex-1 truncate text-start text-xs font-medium text-ink hover:text-terracotta transition-colors"
                 >
                   {s.name}
                 </button>
@@ -97,7 +97,7 @@ export default function SavedSearches() {
                   type="button"
                   onClick={() => handleDelete(s.id)}
                   aria-label={t("savedDelete")}
-                  className="shrink-0 text-mute-soft hover:text-terracotta transition"
+                  className="shrink-0 text-ink-mid hover:text-terracotta transition-colors"
                 >
                   <svg
                     viewBox="0 0 12 12"
@@ -121,7 +121,7 @@ export default function SavedSearches() {
       <button
         type="button"
         onClick={handleSave}
-        className="flex w-full items-center justify-center gap-1.5 rounded-md border border-gold/20 px-4 py-2 text-xs text-mute-soft transition hover:border-gold/50 hover:text-parchment"
+        className="flex w-full items-center justify-center gap-1.5 rounded-md border border-sand-dk bg-card px-4 py-2 text-xs font-medium text-ink-soft transition-colors hover:border-gold/50 hover:text-ink hover:bg-sand/40"
       >
         {/* Bookmark icon */}
         <svg
